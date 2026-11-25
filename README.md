@@ -2,6 +2,31 @@
 
 ![WakeCue-ASR architecture](assets/model.png)
 
+At inference the Qwen LM receives the prompt below, the same Chinese prompt as
+in training. `{cue}` is the text cue and `{audio}` the projected speech
+features; the model's output starts right after `</audio>`. Line breaks are
+added for readability.
+
+```text
+<|endoftext|>任务：目标说话人语音识别。线索词：{cue}。
+只转录说出该线索词那个人的语音，忽略其他说话人。
+输出格式为 <psok>线索词<peok>目标文本；
+若目标文本不是线索词说话人所说，则输出 <psok>线索词<peok><reject/>；
+若线索词未出现在音频中，则输出 <reject/>。
+音频如下：<audio>{audio}</audio>
+```
+
+English translation (for reference; the model is only prompted in Chinese):
+
+```text
+<|endoftext|>Task: target-speaker speech recognition. Cue word: {cue}.
+Transcribe only the speech of the person who says the cue word and ignore other speakers.
+Output format: <psok>cue<peok>target text.
+If the target text is not spoken by the cue-word speaker, output <psok>cue<peok><reject/>.
+If the cue word does not appear in the audio, output <reject/>.
+Audio:<audio>{audio}</audio>
+```
+
 ![Training-data pipeline: (a) Qwen3-TTS synthesis from prompt speech, an ASR check with retry, and wake-word/command boundaries from Qwen3-ForcedAligner; (b) online simulation of target-speaker, interfering-speaker and noise mixtures with accept and reject labels](assets/data-pipeline.png)
 
 **WakeCue-ASR** is a speech-LLM for enrollment-free, wake-word-guided
