@@ -41,6 +41,12 @@ synthesized with Qwen3-TTS and mixed online with interfering speakers and noise.
 - Model: [huggingface.co/YuCeong-May/WakeCue-ASR](https://huggingface.co/YuCeong-May/WakeCue-ASR)
 - Demo: [WakeCue-ASR Space](https://huggingface.co/spaces/YuCeong-May/WakeCue-ASR)
 
+Example: one recording decoded with four cues. `hi colmo` and `你好天天` return
+their speakers' commands; `小美小美` is rejected because its speaker gives no
+command, and `小爱同学` because it is not in the audio.
+
+[![Example video (click to play): one recording decoded with four cues](assets/example-video.png)](https://huggingface.co/YuCeong-May/WakeCue-ASR/resolve/main/assets/example-video.mp4)
+
 ## Inference
 
 ### Installation
