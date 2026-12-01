@@ -1,6 +1,14 @@
-# WakeCue-ASR
+# WakeCue-ASR: A Speech-LLM Framework for Enrollment-Free Wake-Word-Guided Target-Speaker Recognition in Complex Noisy Scenarios for Seamless Human-Machine Interaction
 
-![WakeCue-ASR architecture, including the text-cue encoder, cross-attention-conditioned acoustic encoder, acoustic projector, and LLM decoder](assets/model.png)
+📄 **[Paper](https://arxiv.org/abs/2611.19844)** · 🤗 **[Model](https://huggingface.co/YuCeong-May/WakeCue-ASR)** · 🎙️ **[Demo](https://huggingface.co/spaces/YuCeong-May/WakeCue-ASR)**
+
+## Model Architecture
+
+![WakeCue-ASR model architecture, including the text-cue encoder, cross-attention-conditioned acoustic encoder, acoustic projector, and LLM decoder](assets/model.png)
+
+WakeCue-ASR uses the wake-word text as a cue to identify the speaker who triggered the interaction. A text-cue encoder converts the wake word into contextual lexical representations, which interact with acoustic representations through cross-attention in a text-conditioned speech encoder. The resulting acoustic features are projected into the embedding space of a Qwen2.5-0.5B language model with LoRA adaptation. The LLM then generates the target speaker's command or an explicit rejection token in a single autoregressive decoding process.
+
+The framework does not require speaker enrollment, an explicit voiceprint module, or manually specified wake-word boundaries.
 
 At inference the Qwen LM receives the prompt below, the same Chinese prompt as
 in training. `{cue}` is the text cue and `{audio}` the projected speech
@@ -27,25 +35,21 @@ If the cue word does not appear in the audio, output <reject/>.
 Audio:<audio>{audio}</audio>
 ```
 
-![WakeCue-ASR training-data pipeline showing Qwen3-TTS synthesis and checking, wake-word and command alignment, and online construction of matched and mismatched speaker mixtures with noise](assets/data-pipeline.png)
+## Training-Data Generation Pipeline
 
-**WakeCue-ASR** is a speech-LLM for enrollment-free, wake-word-guided
-target-speaker ASR in noisy multi-talker scenes. Given the wake word as a text
-cue, it transcribes the command of the speaker who said it, and returns
-`<reject/>` when the cue is absent or the command comes from someone else. The
-cue conditions a pretrained speech encoder through cross-attention, and a
-LoRA-adapted Qwen2.5-0.5B decodes the transcript. The training data are
-synthesized with Qwen3-TTS and mixed online with interfering speakers and noise.
+![WakeCue-ASR training-data generation pipeline showing speech synthesis, alignment, speaker pairing, and online mixture simulation](assets/data-pipeline.png)
 
-- Paper: [A Speech-LLM Framework for Enrollment-Free Wake-Word-Guided Target-Speaker Recognition in Complex Noisy Scenarios for Seamless Human-Machine Interaction](https://arxiv.org/abs/2611.19844) (arXiv:2611.19844)
-- Model: [huggingface.co/YuCeong-May/WakeCue-ASR](https://huggingface.co/YuCeong-May/WakeCue-ASR)
-- Demo: [WakeCue-ASR Space](https://huggingface.co/spaces/YuCeong-May/WakeCue-ASR)
+1. **Speech synthesis** — Qwen3-TTS generates wake-word and command speech while preserving speaker identity from prompt recordings.
+2. **Alignment and pairing** — Qwen3-ForcedAligner identifies wake-word and command boundaries. Same-speaker and different-speaker pairs form positive and rejection examples.
+3. **Online simulation** — Target speech is mixed with interfering speakers, silence, and background noise under varied acoustic conditions.
+
+**WakeCue-ASR** is designed for enrollment-free target-speaker ASR in noisy multi-talker scenes. It transcribes the command of the speaker who says the text cue and returns `<reject/>` when the cue is absent or the command comes from another speaker.
 
 Example: one recording decoded with four cues. `hi colmo` and `你好天天` return
 their speakers' commands; `小美小美` is rejected because its speaker gives no
 command, and `小爱同学` because it is not in the audio.
 
-[![Example video (click to play): one recording decoded with four cues](assets/example-video.png)](https://huggingface.co/YuCeong-May/WakeCue-ASR/resolve/main/assets/example-video.mp4)
+[![Example video showing one recording decoded with four text cues](assets/example-video.png)](https://huggingface.co/YuCeong-May/WakeCue-ASR/resolve/main/assets/example-video.mp4)
 
 ## Inference
 
