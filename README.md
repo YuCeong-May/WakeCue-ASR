@@ -1,6 +1,6 @@
 # WakeCue-ASR
 
-![WakeCue-ASR architecture](assets/model.png)
+![WakeCue-ASR architecture, including the text-cue encoder, cross-attention-conditioned acoustic encoder, acoustic projector, and LLM decoder](assets/model.png)
 
 At inference the Qwen LM receives the prompt below, the same Chinese prompt as
 in training. `{cue}` is the text cue and `{audio}` the projected speech
@@ -27,7 +27,7 @@ If the cue word does not appear in the audio, output <reject/>.
 Audio:<audio>{audio}</audio>
 ```
 
-![Training-data pipeline: (a) Qwen3-TTS synthesis from prompt speech, an ASR check with retry, and wake-word/command boundaries from Qwen3-ForcedAligner; (b) online simulation of target-speaker, interfering-speaker and noise mixtures with accept and reject labels](assets/data-pipeline.png)
+![WakeCue-ASR training-data pipeline showing Qwen3-TTS synthesis and checking, wake-word and command alignment, and online construction of matched and mismatched speaker mixtures with noise](assets/data-pipeline.png)
 
 **WakeCue-ASR** is a speech-LLM for enrollment-free, wake-word-guided
 target-speaker ASR in noisy multi-talker scenes. Given the wake word as a text
@@ -141,7 +141,7 @@ this test set. S1-S4 are the four training stages; the released model is S4.
 |---|---|---:|---:|---:|---:|---|
 | B1 | Qwen3-ASR-1.7B | 32.21 | 0.00 | 0.00 | 33.89 | Direct ASR |
 | B2 | CAM++ + Qwen3-ASR | 46.26 | 27.05 | 89.66 | 71.70 | Speaker gating & ASR; τ = 0.28 |
-| B3 | Qwen2.5-Omni-7B | 82.08 | 28.08 | 27.00 | 22.46 | Audio-LLM prompting |
+| B3 | Qwen2.5-Omni-7B | 44.04 | 28.01 | 21.73 | 38.85 | Audio-LLM prompting |
 | B4 | MOSS-Transcribe-Diarize | 51.44 | 35.92 | 93.46 | 71.01 | Multi-talker ASR & text matching |
 | B5 | WeSep + Qwen3-ASR | 73.99 | 1.25 | 29.11 | 27.56 | Speech separation & ASR |
 | B6 | CocktailASR-1 | 29.19 | 9.60 | 66.67 | 68.74 | Wake segment as reference |
@@ -150,7 +150,7 @@ this test set. S1-S4 are the four training stages; the released model is S4.
 | S3 | WakeCue-ASR, Stage 3 | 20.47 | 13.86 | 90.72 | 85.12 | Joint training |
 | S4 | WakeCue-ASR, Stage 4 | **16.15** | **9.46** | 91.56 | **87.70** | Speaker supervision |
 
-![pos-CER, RR and unified score U on midea-test for the six baselines and for WakeCue-ASR after Stage 1 and Stage 4](assets/results-midea-test.png)
+![Comparison of positive-sample CER, negative-sample rejection rate, and unified score on midea-test for six baselines and WakeCue-ASR after Stages 1 and 4](assets/results-midea-test.png)
 
 ### TS-Aishell
 
