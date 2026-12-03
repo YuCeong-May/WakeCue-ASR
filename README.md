@@ -173,3 +173,17 @@ CER / SER / reject rate in %:
 ## License
 
 [Apache-2.0](LICENSE)
+
+## Citation
+
+If you find this work useful, please cite our paper:
+
+```bibtex
+@article{WakeCueASR2026,
+  author={Mei, Yuxiang and Yan, Yuchen and Xu, Dongxing and Gao, Yu and Long, Yanhua},
+  journal={arXiv preprint arXiv:2611.19844},
+  title={WakeCue-ASR: A Speech-LLM Framework for Enrollment-Free Wake-Word-Guided Target-Speaker Recognition in Complex Noisy Scenarios for Seamless Human-Machine Interaction},
+  year={2026},
+  url={https://arxiv.org/pdf/2611.19844v2}
+}
+```
